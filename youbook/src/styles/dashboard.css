@@ -1,0 +1,191 @@
+/* =========================
+   DASHBOARD ROOT
+========================= */
+
+.dashboard {
+  padding: 30px 40px;
+  color: var(--text);
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.dashboard h2 {
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+/* =========================
+   MOOD SUMMARY
+========================= */
+
+.mood-summary {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0 30px 0;
+}
+
+.summary-card {
+  flex: 1;
+  padding: 18px;
+  border-radius: 16px;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+}
+
+.summary-card.calm {
+  border: 1px solid rgba(165, 180, 252, 0.4);
+}
+
+.summary-card.stress {
+  border: 1px solid rgba(255, 138, 101, 0.4);
+}
+
+.summary-card.positive {
+  border: 1px solid rgba(76, 175, 80, 0.4);
+}
+
+/* =========================
+   WEEKLY GRAPH CARD
+========================= */
+
+.graph-card {
+  margin-top: 40px;
+  padding: 25px;
+  border-radius: 18px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+}
+
+/* =========================
+   BARS SECTION
+========================= */
+
+.bars {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 200px;
+  margin-top: 25px;
+}
+
+.bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 40px;
+}
+
+.bar {
+  width: 100%;
+  border-radius: 8px 8px 0 0;
+  transition: 0.3s ease;
+}
+
+.day-label {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* =========================
+   MOOD COLORS
+========================= */
+
+.bar.calm {
+  background: #6c63ff;
+}
+
+.bar.stress {
+  background: #ff7043;
+}
+
+.bar.positive {
+  background: #4caf50;
+}
+
+/* Tooltip */
+.bar-wrapper {
+  position: relative;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: 110%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.2s ease;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.bar-wrapper:hover .tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bar hover effect */
+.bar:hover {
+  transform: scaleY(1.05);
+}
+
+/* Toggle */
+.toggle-buttons {
+  margin: 20px 0;
+  display: flex;
+  gap: 10px;
+}
+
+.toggle-buttons button {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  cursor: pointer;
+  color: var(--text);
+}
+
+.toggle-buttons button.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* Average Card */
+.average-card {
+  margin-bottom: 25px;
+  padding: 15px;
+  border-radius: 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trend {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Gradient Bars */
+.bar.calm {
+  background: linear-gradient(to top, #6c63ff, #a5b4fc);
+}
+
+.bar.stress {
+  background: linear-gradient(to top, #ff7043, #ffab91);
+}
+
+.bar.positive {
+  background: linear-gradient(to top, #4caf50, #81c784);
+}
